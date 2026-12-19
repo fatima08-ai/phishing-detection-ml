@@ -46,7 +46,7 @@ Preprocessing belongs inside scikit-learn Pipelines to avoid data leakage. KNN a
 
 ## Current progress
 
-Dataset checks, EDA, the shared deduplicated split, and KNN/Naive Bayes results are saved in the repository. Decision Tree and Random Forest results now use the same shared split. The SVM and full five-model comparison are still to be completed.
+Dataset checks, EDA, the shared deduplicated split, and results for all five models are saved in the repository. The model comparison and cross-validation robustness analysis use the shared metrics, predictions, and folds.
 
 ## Role 2 deliverables
 
@@ -56,6 +56,16 @@ Dataset checks, EDA, the shared deduplicated split, and KNN/Naive Bayes results 
 - Cross-validation tuning results and figures: `results/tuning/` and `figures/models/`
 
 The notebook uses the shared split from `src.data.load_split()` (4,679 training rows and 1,170 test rows). Hyperparameter selection uses five-fold stratified cross-validation on the training set; each final model is evaluated on the test set once.
+
+## Role 3 deliverables
+
+- Notebooks: `notebooks/05_svm.ipynb` and `notebooks/06_model_comparison.ipynb`
+- Model notes: `docs/model_notes_member3.md`
+- SVM metrics, predictions, and tuning results: `results/metrics/svm.json`, `results/predictions/svm.csv`, and `results/tuning/svm_*`
+- Five-model comparison and cross-validation robustness results: `results/comparison_table.csv` and `results/cv_robustness.csv`
+- Figures: `figures/models/` and `figures/comparison/`
+
+The comparison notebook reads the saved metrics and predictions for all five models rather than re-entering values. The SVM scales features inside a scikit-learn pipeline, and its parameter search uses the shared training split and cross-validation folds.
 
 ## Project files
 
