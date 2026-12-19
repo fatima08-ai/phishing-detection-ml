@@ -21,5 +21,12 @@ Install the requirements with `pip install -r requirements.txt`. In Google Colab
 - Member 2: Decision Tree, Random Forest
 - Member 3: SVM, comparative analysis
 
+## Role 2 deliverables
+- Notebook: `notebooks/04_decision_tree_random_forest.ipynb`
+- HTML report: `report/final/role2_decision_tree_random_forest.html`
+- Figures, metrics, tuning results and trained models are saved under `figures/models/`, `results/metrics/`, `results/tuning/` and `models/`.
+
+The committed Role 2 analysis uses the full 11,055-row source dataset and its own 80/20 split. The shared team split currently uses deduplicated data (5,849 rows), so these Role 2 metrics should not be combined with the other model metrics without rerunning the analysis on the shared split.
+
 ## Citation
 Dataset: UCI Machine Learning Repository, Phishing Websites (ID 327).
