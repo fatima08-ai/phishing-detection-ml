@@ -1,0 +1,10 @@
+{
+  "best_params": {
+    "criterion": "entropy",
+    "max_depth": 10,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2
+  },
+  "best_cv_f1": 0.9348396563097893,
+  "best_cv_recall": 0.9267080745341616
+}

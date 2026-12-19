@@ -46,7 +46,16 @@ Preprocessing belongs inside scikit-learn Pipelines to avoid data leakage. KNN a
 
 ## Current progress
 
-Dataset checks, EDA, the shared deduplicated split, and KNN/Naive Bayes results are saved in the repository. Decision Tree and Random Forest experiments are also present, but their saved run used all 11,055 rows and a separate split. Since KNN and Naive Bayes used the 5,849-row deduplicated split, the current tree-model results should not be combined with theirs until the tree models are rerun on the shared split. The SVM and full five-model comparison are still to be completed.
+Dataset checks, EDA, the shared deduplicated split, and KNN/Naive Bayes results are saved in the repository. Decision Tree and Random Forest results now use the same shared split. The SVM and full five-model comparison are still to be completed.
+
+## Role 2 deliverables
+
+- Notebook: `notebooks/04_decision_tree_random_forest.ipynb`
+- Model notes: `docs/model_notes_waqar.md`
+- Metrics and test predictions: `results/metrics/` and `results/predictions/`
+- Cross-validation tuning results and figures: `results/tuning/` and `figures/models/`
+
+The notebook uses the shared split from `src.data.load_split()` (4,679 training rows and 1,170 test rows). Hyperparameter selection uses five-fold stratified cross-validation on the training set; each final model is evaluated on the test set once.
 
 ## Project files
 
@@ -54,7 +63,6 @@ Dataset checks, EDA, the shared deduplicated split, and KNN/Naive Bayes results 
 - `data/processed/` — the shared train/test row indices.
 - `notebooks/` — setup, EDA, preprocessing, model training and comparison.
 - `src/` — shared data-loading, configuration and evaluation functions.
-- `models/` — saved Decision Tree and Random Forest estimators.
 - `results/metrics/` — saved evaluation metrics.
 - `results/predictions/` — test labels, predictions and scores.
 - `results/tuning/` — best parameters and cross-validation results.
