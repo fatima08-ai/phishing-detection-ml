@@ -1,3 +1,0 @@
-model,cv_accuracy_mean,cv_accuracy_std,cv_f1_mean,cv_f1_std,train_accuracy,test_accuracy,test_precision,test_recall,test_f1,test_roc_auc,test_avg_precision,TP,FP,TN,FN,false_positive_rate,false_negative_rate,search_time_s,inference_time_ms
-Decision Tree,0.961668,0.004476,0.956396,0.004918,0.987901,0.969245,0.975,0.955102,0.964948,0.977951,0.96746,936,24,1207,44,0.019496,0.044898,15.700275,2.563715
-Random Forest,0.969471,0.002052,0.965364,0.002231,0.988919,0.977386,0.980372,0.968367,0.974333,0.996277,0.996133,949,19,1212,31,0.015435,0.031633,214.087309,36.677361
