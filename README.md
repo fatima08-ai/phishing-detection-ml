@@ -44,14 +44,20 @@ The shared setup uses an 80/20 stratified split with `random_state=42`. Hyperpar
 
 Preprocessing belongs inside scikit-learn Pipelines to avoid data leakage. KNN and SVM use `StandardScaler`; Categorical Naive Bayes recodes the discrete feature values from `{-1, 0, 1}` to `{0, 1, 2}` and uses `min_categories=3`. Decision Tree and Random Forest do not require scaling.
 
+## Results
+
+On the shared test set, SVM achieved the highest F1 score (0.9449), while Decision Tree achieved the highest recall (0.9387). Under the project's recall-and-F1-first selection rule, SVM is the strongest overall model; the cross-validation robustness results place SVM and Random Forest close together.
+
 ## Current progress
 
 Dataset checks, EDA, the shared deduplicated split, and results for all five models are saved in the repository. The model comparison and cross-validation robustness analysis use the shared metrics, predictions, and folds.
 
 ## Role 2 deliverables
 
+Contributor: Muhammad Fahad Mazhar ([`@mfm89317855-hash`](https://github.com/mfm89317855-hash)).
+
 - Notebook: `notebooks/04_decision_tree_random_forest.ipynb`
-- Model notes: `docs/model_notes_waqar.md`
+- Model notes: `docs/model_notes_fahad.md`
 - Metrics and test predictions: `results/metrics/` and `results/predictions/`
 - Cross-validation tuning results and figures: `results/tuning/` and `figures/models/`
 
@@ -59,8 +65,10 @@ The notebook uses the shared split from `src.data.load_split()` (4,679 training 
 
 ## Role 3 deliverables
 
+Contributor: Zaid (Member 3).
+
 - Notebooks: `notebooks/05_svm.ipynb` and `notebooks/06_model_comparison.ipynb`
-- Model notes: `docs/model_notes_member3.md`
+- Model notes: `docs/model_notes_zaid.md`
 - SVM metrics, predictions, and tuning results: `results/metrics/svm.json`, `results/predictions/svm.csv`, and `results/tuning/svm_*`
 - Five-model comparison and cross-validation robustness results: `results/comparison_table.csv` and `results/cv_robustness.csv`
 - Figures: `figures/models/` and `figures/comparison/`
