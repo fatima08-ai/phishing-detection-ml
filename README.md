@@ -1,32 +1,67 @@
-# Phishing Website Detection: Comparison of Five Classical ML Algorithms
+# Phishing Website Detection
 
-Comparative evaluation of KNN, Naive Bayes, Decision Tree, Random Forest and SVM on the
-[UCI Phishing Websites dataset](https://archive.ics.uci.edu/dataset/327/phishing+websites) (ID 327).
+This project compares five classical machine-learning models on the UCI Phishing Websites dataset: K-Nearest Neighbors (KNN), Naive Bayes, Decision Tree, Random Forest and Support Vector Machine (SVM). It uses pre-extracted website features for an offline experiment, not a live phishing detector.
 
-## Setup
-Install the requirements with `pip install -r requirements.txt`. In Google Colab, start each notebook with:
+## Dataset
 
-    !git clone https://github.com/fatima08-ai/phishing-detection-ml.git
-    %cd phishing-detection-ml
-    !pip install -q -r requirements.txt
+The [UCI dataset](https://archive.ics.uci.edu/dataset/327/phishing+websites) contains 11,055 websites, 30 integer-valued features and a target label. The features describe URL, domain and webpage characteristics. UCI lists no missing values.
 
-## Structure
-- `notebooks/`: 00 setup, 01 EDA, 02 preprocessing and split, 03 KNN and Naive Bayes, 04 Decision Tree and Random Forest, 05 SVM, 06 comparison
-- `src/`: shared code (`config.py`, `data.py`, `evaluate.py`)
-- `results/`: metrics, predictions and tuning output, one file per model
-- `docs/`: methodology, feature descriptions, model notes
+In the original data, `Result = -1` means phishing and `Result = 1` means legitimate. The project maps these to `phishing = 1` and `phishing = 0`, respectively. The raw dataset has 5,206 duplicate rows; removing them leaves 5,849 unique observations for the shared modeling split.
 
-## Team roles
-- Member 1: dataset preparation, EDA, KNN, Naive Bayes
-- Member 2: Decision Tree, Random Forest
-- Member 3: SVM, comparative analysis
+## Getting started
 
-## Role 2 deliverables
-- Notebook: `notebooks/04_decision_tree_random_forest.ipynb`
-- HTML report: `report/final/role2_decision_tree_random_forest.html`
-- Figures, metrics, tuning results and trained models are saved under `figures/models/`, `results/metrics/`, `results/tuning/` and `models/`.
+Install the requirements in a virtual environment:
 
-The committed Role 2 analysis uses the full 11,055-row source dataset and its own 80/20 split. The shared team split currently uses deduplicated data (5,849 rows), so these Role 2 metrics should not be combined with the other model metrics without rerunning the analysis on the shared split.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-## Citation
-Dataset: UCI Machine Learning Repository, Phishing Websites (ID 327).
+In Google Colab, clone the public repository and install the same requirements:
+
+```python
+!git clone https://github.com/fatima08-ai/phishing-detection-ml.git
+%cd phishing-detection-ml
+!pip install -q -r requirements.txt
+```
+
+## Notebook workflow
+
+Run the notebooks in order:
+
+1. `00_setup_and_data_check.ipynb` downloads and checks the dataset.
+2. `01_eda.ipynb` explores class balance, duplicates, feature values and correlations, and saves the EDA figures.
+3. `02_preprocessing_and_split.ipynb` removes duplicates and creates the shared train/test split. Run `make_split()` once; use `load_split()` afterward to reuse the saved indices.
+4. `03_knn_naive_bayes.ipynb` tunes and evaluates KNN and Categorical Naive Bayes.
+5. `04_decision_tree_random_forest.ipynb` contains the Decision Tree and Random Forest experiments.
+6. `05_svm.ipynb` is for the Support Vector Machine.
+7. `06_model_comparison.ipynb` compares the saved results once all five models use the same split.
+
+## How models are evaluated
+
+The shared setup uses an 80/20 stratified split with `random_state=42`. Hyperparameters are selected with five-fold stratified cross-validation on training data only. The tuning score is F1 for the phishing class; recall is tracked because missed phishing sites matter. Each selected model is evaluated on a held-out test set using accuracy, precision, recall, F1, ROC-AUC and a confusion matrix (`[[TN, FP], [FN, TP]]`). The final comparison should prioritize phishing recall and F1, with precision and ROC-AUC as supporting measures.
+
+Preprocessing belongs inside scikit-learn Pipelines to avoid data leakage. KNN and SVM use `StandardScaler`; Categorical Naive Bayes recodes the discrete feature values from `{-1, 0, 1}` to `{0, 1, 2}` and uses `min_categories=3`. Decision Tree and Random Forest do not require scaling.
+
+## Current progress
+
+Dataset checks, EDA, the shared deduplicated split, and KNN/Naive Bayes results are saved in the repository. Decision Tree and Random Forest experiments are also present, but their saved run used all 11,055 rows and a separate split. Since KNN and Naive Bayes used the 5,849-row deduplicated split, the current tree-model results should not be combined with theirs until the tree models are rerun on the shared split. The SVM and full five-model comparison are still to be completed.
+
+## Project files
+
+- `data/raw/` — cached UCI features and target files.
+- `data/processed/` — the shared train/test row indices.
+- `notebooks/` — setup, EDA, preprocessing, model training and comparison.
+- `src/` — shared data-loading, configuration and evaluation functions.
+- `models/` — saved Decision Tree and Random Forest estimators.
+- `results/metrics/` — saved evaluation metrics.
+- `results/predictions/` — test labels, predictions and scores.
+- `results/tuning/` — best parameters and cross-validation results.
+- `figures/` — EDA and model figures.
+- `docs/` — methodology, feature descriptions and model notes.
+
+## References
+
+- Mohammad, R. & McCluskey, L. (2012). *Phishing Websites* [Dataset]. UCI Machine Learning Repository. [https://doi.org/10.24432/C51W2X](https://doi.org/10.24432/C51W2X).
+- [scikit-learn documentation](https://scikit-learn.org/stable/).
