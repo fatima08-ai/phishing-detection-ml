@@ -1,4 +1,4 @@
-# Model Notes: Member 3 (SVM and Comparative Analysis)
+# Model Notes: Zaid (SVM and Comparative Analysis)
 
 Notebooks: `notebooks/05_svm.ipynb`, `notebooks/06_model_comparison.ipynb`. Same frozen setup as the other models: `load_split()` (deduplicated, 4,679 train / 1,170 test), `GridSearchCV` with the shared `StratifiedKFold(5, shuffle=True, random_state=42)` on the training set only, phishing-class F1 scoring with recall recorded, and `evaluate_model()` / `save_results()` for the single test evaluation.
 

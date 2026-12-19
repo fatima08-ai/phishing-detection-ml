@@ -1,4 +1,4 @@
-# Model Notes: Waqar (Decision Tree and Random Forest)
+# Model Notes: Fahad (Decision Tree and Random Forest)
 
 Notebook: `notebooks/04_decision_tree_random_forest.ipynb`. Uses `load_split()` (deduplicated data, 4,679 train / 1,170 test), `GridSearchCV` with the shared `StratifiedKFold(5, shuffle=True, random_state=42)` on the training set only, scoring phishing-class F1 with recall recorded, and `evaluate_model()` / `save_results()` for the single test evaluation.
 
