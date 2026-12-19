@@ -1,0 +1,9 @@
+{
+  "best_params": {
+    "svm__C": 1,
+    "svm__gamma": 0.1,
+    "svm__kernel": "rbf"
+  },
+  "best_cv_f1": 0.9486768698588357,
+  "best_cv_recall": 0.941614906832298
+}
