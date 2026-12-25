@@ -52,6 +52,19 @@ On the shared test set, SVM achieved the highest F1 score (0.9449), while Decisi
 
 Dataset checks, EDA, the shared deduplicated split, and results for all five models are saved in the repository. The model comparison and cross-validation robustness analysis use the shared metrics, predictions, and folds.
 
+## Role 1 deliverables
+
+Contributor: Fatima Jawad ([`@fatima08-ai`](https://github.com/fatima08-ai)).
+
+- Notebooks: `notebooks/00_setup_and_data_check.ipynb`, `notebooks/01_eda.ipynb`, `notebooks/02_preprocessing_and_split.ipynb`, and `notebooks/03_knn_naive_bayes.ipynb`
+- Dataset preparation and EDA: `src/data.py`, `docs/feature_descriptions.md`, and `figures/eda/`
+- Shared deduplicated train/test split: `data/processed/train_idx.csv` and `data/processed/test_idx.csv`
+- Model notes: `docs/model_notes_fatima.md`
+- KNN and Naive Bayes metrics and test predictions: `results/metrics/knn.json`, `results/metrics/naive_bayes.json`, `results/predictions/knn.csv`, and `results/predictions/naive_bayes.csv`
+- Cross-validation tuning results and figures: `results/tuning/knn_*`, `results/tuning/naive_bayes_*`, `figures/models/knn_confusion_matrix.png`, and `figures/models/naive_bayes_confusion_matrix.png`
+
+The setup removes 5,206 duplicate rows and creates a shared 80/20 stratified split, with 4,679 training rows and 1,170 test rows. The KNN and Categorical Naive Bayes experiments use the saved split and five-fold stratified cross-validation; final models are evaluated once on the held-out test set.
+
 ## Role 2 deliverables
 
 Contributor: Muhammad Fahad Mazhar ([`@mfm89317855-hash`](https://github.com/mfm89317855-hash)).
